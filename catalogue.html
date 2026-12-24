@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue raisonné</title>
+<meta name="claude:search" content="A picture-first catalogue raisonné of known works by Henry Reuterdahl. A strip of bars shows how many works survive from each year of his career and filters by year or by period of his life. His works are laid out as a contact sheet grouped by period; opening one shows its full record with date, medium, owner, museum number, inscription, provenance and sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="catalogue">
+<section class="pagehead band"><div class="wrap">
+  <h1>Catalogue raisonné</h1>
+  <p class="lede">Every known work by Henry Reuterdahl, with where it is today. This is a living list: it grows as we photograph the Naval Academy collection and as new works turn up at auction and in archives.</p>
+  <div class="stat" id="stats"></div>
+</div></section>
+
+<section class="band cat-tools" aria-label="Find works"><div class="wrap">
+  <div class="career">
+    <div class="career-head">
+      <h2 class="career-title">His career, year by year</h2>
+      <p class="muted">Each bar is one year. Click a bar or a period to see those works. Drag across the bars to pick a span.</p>
+    </div>
+    <div class="strip" id="strip"></div>
+    <div class="eras" id="eras"></div>
+  </div>
+
+  <div class="finder">
+    <label class="vh" for="q">Search the catalogue</label>
+    <input type="search" id="q" placeholder="Search title, place, ship, museum number">
+    <label class="vh" for="col">Where it is</label>
+    <select id="col"><option value="">Anywhere</option></select>
+    <label class="vh" for="sort">Order</label>
+    <select id="sort">
+      <option value="date">By period, oldest first</option>
+      <option value="-date">Newest first</option>
+      <option value="title">Title A to Z</option>
+      <option value="id">Catalogue number</option>
+    </select>
+    <label class="check"><input type="checkbox" id="pic"> Only works with pictures</label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Type of work"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+</div></section>
+
+<section class="band cat-sheet"><div class="wrap">
+  <div id="sheet"></div>
+  <div class="note" style="margin-top:40px">
+    <p><b>How to read an entry.</b> "HR" numbers are this catalogue's own numbers and never change once given. Museum numbers are shown where known. Dates in brackets are estimates. "Needs checking" means the record comes from a single source and still needs confirming.</p>
+    <p><b>Naval Academy Museum numbers.</b> Most of the works his daughter, Mrs. Sigrid R. Rupp, gave to the U.S. Naval Academy Museum carry a number the museum wrote on the back, folder or mat. Numbers starting <b>89.77</b> are the main group (museums often begin a number with the year it was entered, so these may have been entered in 1989). Numbers starting <b>77.38</b> sit next to typed labels that say "Loaned by Mrs. Sigrid R. Rupp" and are most likely from the 1977 show "The Art of Henry Reuterdahl". Numbers <b>11.6.4</b> and <b>11.6.8</b> are on Great White Fleet watercolors and may date from the June 1911 gift of Navy Secretary Meyer. These meanings are our best reading, not the museum's own key. Each entry says where its number was written and links to the photo of the back. The family photographed these works at the museum on February 11, 2011.</p>
+    <p>Know of a work that is missing? Tell us its title, owner and a photo, and we will add it with credit.</p>
+  </div>
+</div></section>
+
+<dialog class="rec" id="rec" aria-labelledby="rec-title">
+  <div class="rec-in">
+    <div class="rec-bar">
+      <span class="rec-no" id="rec-no"></span>
+      <span class="rec-pos" id="rec-pos"></span>
+      <button type="button" class="ghost" id="rec-prev" aria-label="Previous work">‹ Previous</button>
+      <button type="button" class="ghost" id="rec-next" aria-label="Next work">Next ›</button>
+      <button type="button" id="rec-close">Close</button>
+    </div>
+    <div class="rec-pic" id="rec-pic"></div>
+    <div class="rec-body" id="rec-body"></div>
+  </div>
+</dialog>
+
+<script src="js/site.js"></script>
+<script src="data/works.js"></script>
+<script src="data/papers.js"></script>
+<script src="data/imgsizes.js"></script>
+<script>
+{
+  const W = window.WORKS || [];
+  const PP = window.PAPERS || [];
+  const SIZE = window.IMGSIZES || {};
+  const $ = id => document.getElementById(id);
+  const FIRST = 1885, LAST = 1925;
+
+  const ERAS = window.ERAS, yearOf = window.yearOf;
+  for (const w of W) {
+    w._y = yearOf(w.date);
+    w._img = w.image || w.image_remote || '';
+    w._text = Object.values(w).join(' ').toLowerCase();
+  }
+  const eraOf = y => y == null ? null : ERAS.find(([, a, b]) => y >= a && y <= b) || (y < FIRST ? ERAS[0] : ERAS[ERAS.length - 1]);
+
+  // ---------- state, kept in the address so a view can be shared ----------
+  const S = { q: '', type: '', col: '', from: null, to: null, undated: false, pic: false, sort: 'date' };
+  const readURL = () => {
+    const p = new URLSearchParams(location.search);
+    S.q = p.get('q') || ''; S.type = p.get('type') || ''; S.col = p.get('where') || '';
+    S.pic = p.get('pic') === '1'; S.sort = p.get('sort') || 'date';
+    S.undated = p.get('years') === 'undated';
+    const m = (p.get('years') || '').match(/^(\d{4})(?:-(\d{4}))?$/);
+    S.from = m ? +m[1] : null; S.to = m ? +(m[2] || m[1]) : null;
+  };
+  const writeURL = () => {
+    const p = new URLSearchParams();
+    if (S.q) p.set('q', S.q);
+    if (S.type) p.set('type', S.type);
+    if (S.col) p.set('where', S.col);
+    if (S.undated) p.set('years', 'undated');
+    else if (S.from != null) p.set('years', S.from === S.to ? S.from : S.from + '-' + S.to);
+    if (S.pic) p.set('pic', '1');
+    if (S.sort !== 'date') p.set('sort', S.sort);
+    const qs = p.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  };
+
+  // A work passes every filter except the one named in `skip` (used for the counts on bars and chips)
+  const pass = (w, skip) =>
+    (skip === 'type' || !S.type || w.category === S.type) &&
+    (!S.col || w.collection === S.col) &&
+    (!S.pic || w._img) &&
+    (!S.q || w._text.includes(S.q.toLowerCase())) &&
+    (skip === 'year' || (S.undated ? w._y == null : S.from == null || (w._y != null && w._y >= S.from && w._y <= S.to)));
+
+  // ---------- the year strip ----------
+  const years = []; for (let y = FIRST; y <= LAST; y++) years.push(y);
+  const totalBy = {}; let undatedTotal = 0;
+  for (const w of W) { if (w._y == null) undatedTotal++; else { const y = Math.min(Math.max(w._y, FIRST), LAST); totalBy[y] = (totalBy[y] || 0) + 1; } }
+  const maxYear = Math.max(...Object.values(totalBy));
+
+  $('strip').innerHTML = `<div class="bars-y" style="--n:${years.length}">${years.map(y =>
+      `<button type="button" class="yr${y % 5 === 0 ? ' tick' : ''}" data-y="${y}"><i class="all" style="--h:${(totalBy[y] || 0) / maxYear}"></i><i class="now"></i><span class="lbl" aria-hidden="true">${y % 5 === 0 ? y : ''}</span></button>`).join('')}</div>
+    <button type="button" class="undated" id="undated"><b></b><span>undated</span></button>`;
+  $('eras').style.setProperty('--n', years.length);
+  $('eras').innerHTML = ERAS.map(([name, a, b, short]) =>
+    `<button type="button" class="era" data-a="${a}" data-b="${b}" style="grid-column:${a - FIRST + 1} / ${b - FIRST + 2}" title="${esc(name)}, ${a} to ${b}" aria-label="${esc(name)}, ${a} to ${b}">${short ? `<span class="long">${esc(name)}</span><span class="short" aria-hidden="true">${esc(short)}</span>` : `<span>${esc(name)}</span>`}</button>`).join('');
+
+  const setYears = (a, b) => { S.undated = false; if (a == null) { S.from = S.to = null; } else { S.from = Math.min(a, b); S.to = Math.max(a, b); } draw(); };
+
+  // Click a bar for one year, click it again to clear, shift-click to extend, or drag across bars.
+  let dragFrom = null, dragged = false;
+  const barAt = e => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el.closest('.yr'); };
+  $('strip').addEventListener('pointerdown', e => {
+    const b = e.target.closest('.yr'); if (!b || e.button !== 0) return;
+    dragFrom = +b.dataset.y; dragged = false;
+  });
+  addEventListener('pointermove', e => {
+    if (dragFrom == null) return;
+    const b = barAt(e); if (!b) return;
+    const y = +b.dataset.y;
+    if (y !== dragFrom || dragged) { dragged = true; setYears(dragFrom, y); }
+  });
+  addEventListener('pointerup', () => { dragFrom = null; });
+  $('strip').addEventListener('click', e => {
+    const b = e.target.closest('.yr'); if (!b) return;
+    if (dragged) { dragged = false; return; }
+    const y = +b.dataset.y;
+    if (e.shiftKey && S.from != null) setYears(Math.min(S.from, y), Math.max(S.to, y));
+    else if (S.from === y && S.to === y) setYears(null);
+    else setYears(y, y);
+  });
+  $('undated').addEventListener('click', () => { S.undated = !S.undated; S.from = S.to = null; draw(); });
+  $('eras').addEventListener('click', e => {
+    const b = e.target.closest('.era'); if (!b) return;
+    const a = +b.dataset.a, z = +b.dataset.b;
+    if (S.from === a && S.to === z) setYears(null); else setYears(a, z);
+  });
+
+  // ---------- type chips, place list, search ----------
+  const cats = [...new Set(W.map(w => w.category).filter(Boolean))];
+  const catTotal = c => W.filter(w => w.category === c).length;
+  cats.sort((a, b) => catTotal(b) - catTotal(a) || a.localeCompare(b));
+  $('chips').innerHTML = `<button type="button" class="chip" data-c="">All types <b></b></button>` +
+    cats.map(c => `<button type="button" class="chip" data-c="${esc(c)}">${esc(c)} <b></b></button>`).join('');
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    S.type = b.dataset.c === S.type ? '' : b.dataset.c; draw();
+  });
+  const cols = [...new Set(W.map(w => w.collection).filter(Boolean))].sort();
+  for (const c of cols) $('col').insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`);
+
+  $('stats').innerHTML = [
+    [W.length, 'works recorded'],
+    [cols.length, 'collections'],
+    [W.filter(w => w._img).length, 'with pictures'],
+  ].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
+
+  let qt;
+  $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { S.q = $('q').value.trim(); draw(); }, 120); });
+  $('col').addEventListener('input', () => { S.col = $('col').value; draw(); });
+  $('sort').addEventListener('input', () => { S.sort = $('sort').value; draw(); });
+  $('pic').addEventListener('input', () => { S.pic = $('pic').checked; draw(); });
+
+  // ---------- the contact sheet ----------
+  const ratioOf = w => {
+    const s = SIZE[w.image];
+    const r = s ? s[0] / s[1] : 1.3;
+    return Math.min(Math.max(r, .55), 2.4).toFixed(3);
+  };
+  const tile = w => w._img
+    ? `<a class="w" href="#${esc(w.id)}" data-id="${esc(w.id)}" style="--r:${ratioOf(w)}">
+        <span class="im"><img src="${esc(w._img)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('gone');this.remove()"></span>
+        <span class="cap"><b>${esc(w.title)}</b><span>${esc(w.date || 'Undated')}</span></span></a>`
+    : `<a class="w slip" href="#${esc(w.id)}" data-id="${esc(w.id)}" style="--r:.78">
+        <span class="im"><span class="slip-in"><em>${esc(w.id)}</em><b>${esc(w.title)}</b><span>${esc(w.date || 'Undated')}</span><span class="np">No picture yet</span></span></span>
+        <span class="cap"><b>${esc(w.collection || 'Owner unknown')}</b><span>${esc(w.category || '')}</span></span></a>`;
+
+  let shown = [];
+  function draw() {
+    // controls reflect state
+    $('q').value = S.q; $('col').value = S.col; $('sort').value = S.sort; $('pic').checked = S.pic;
+
+    // bars: count of works that pass the other filters
+    const by = {}; let und = 0;
+    for (const w of W) if (pass(w, 'year')) { if (w._y == null) und++; else { const y = Math.min(Math.max(w._y, FIRST), LAST); by[y] = (by[y] || 0) + 1; } }
+    for (const b of document.querySelectorAll('.yr')) {
+      const y = +b.dataset.y, n = by[y] || 0, t = totalBy[y] || 0;
+      const on = !S.undated && S.from != null && y >= S.from && y <= S.to;
+      b.querySelector('.now').style.setProperty('--h', n / maxYear);
+      b.classList.toggle('on', on);
+      b.classList.toggle('off', !S.undated && S.from != null && !on || S.undated);
+      b.setAttribute('aria-pressed', on);
+      b.setAttribute('aria-label', `${y}: ${n} ${n === 1 ? 'work' : 'works'}${n !== t ? ` (${t} in all)` : ''}`);
+    }
+    $('undated').querySelector('b').textContent = und;
+    $('undated').classList.toggle('on', S.undated);
+    $('undated').setAttribute('aria-pressed', S.undated);
+    $('undated').setAttribute('aria-label', `Undated: ${und} works`);
+    for (const e of document.querySelectorAll('.era')) {
+      const on = S.from === +e.dataset.a && S.to === +e.dataset.b;
+      e.classList.toggle('on', on); e.setAttribute('aria-pressed', on);
+    }
+
+    // chips: counts with the other filters applied
+    for (const c of document.querySelectorAll('.chip')) {
+      const n = W.filter(w => pass(w, 'type') && (!c.dataset.c || w.category === c.dataset.c)).length;
+      c.querySelector('b').textContent = n;
+      c.classList.toggle('on', c.dataset.c === S.type);
+      c.classList.toggle('none', n === 0);
+      c.setAttribute('aria-pressed', c.dataset.c === S.type);
+    }
+
+    // the works
+    shown = W.filter(w => pass(w));
+    const yr = w => w._y ?? 9999;
+    const cmp = {
+      date: (a, b) => yr(a) - yr(b) || a.id.localeCompare(b.id),
+      '-date': (a, b) => (b._y ?? -1) - (a._y ?? -1) || a.id.localeCompare(b.id),
+      title: (a, b) => a.title.localeCompare(b.title),
+      id: (a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }),
+    }[S.sort] || ((a, b) => yr(a) - yr(b));
+    shown.sort(cmp);
+
+    let html = '';
+    if (!shown.length) {
+      html = `<div class="empty"><p>No works match these choices.</p><button type="button" class="ghost" data-clear>Show every work</button></div>`;
+    } else if (S.sort === 'date' || S.sort === '-date') {
+      // group by period of his life
+      const groups = [];
+      for (const w of shown) {
+        const e = eraOf(w._y), key = e ? e[0] : 'Undated';
+        if (!groups.length || groups[groups.length - 1].key !== key) groups.push({ key, era: e, list: [] });
+        groups[groups.length - 1].list.push(w);
+      }
+      html = groups.map(g => `<section class="grp"><h2 class="grp-h">${esc(g.key)} <span>${g.era ? `${g.era[1]} to ${g.era[2]}, ` : ''}${g.list.length} ${g.list.length === 1 ? 'work' : 'works'}</span></h2>
+        <div class="sheet">${g.list.map(tile).join('')}</div></section>`).join('');
+    } else {
+      html = `<div class="sheet">${shown.map(tile).join('')}</div>`;
+    }
+    $('sheet').innerHTML = html;
+
+    // the sentence above the sheet
+    const bits = [];
+    if (S.type) bits.push(`in ${S.type}`);
+    if (S.undated) bits.push('with no known date');
+    else if (S.from != null) bits.push(S.from === S.to ? `from ${S.from}` : `from ${S.from} to ${S.to}`);
+    if (S.col) bits.push(`at ${S.col}`);
+    if (S.q) bits.push(`matching "${S.q}"`);
+    if (S.pic) bits.push('with pictures');
+    const any = bits.length;
+    $('count').innerHTML = `<span>${shown.length === W.length ? `All ${W.length} works` : `${shown.length} of ${W.length} works`}${any ? ' ' + esc(bits.join(', ')) : ''}.</span>${any ? ' <button type="button" class="ghost" data-clear>Clear choices</button>' : ''}`;
+    writeURL();
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-clear]')) return;
+    Object.assign(S, { q: '', type: '', col: '', from: null, to: null, undated: false, pic: false });
+    draw();
+  });
+
+  // ---------- the record panel ----------
+  const dlg = $('rec');
+  const byId = Object.fromEntries(W.map(w => [w.id, w]));
+  const SURE = { high: 'High', medium: 'Medium', low: 'Low', check: 'Needs checking: from one source so far' };
+  const trans = w => PP.filter(e => [w.image, w.back, ...(w.photos || [])].some(x => x && x.includes(e.id.slice(1) + '.jpg')))
+    .map(e => `<a href="print.html#${esc(e.id)}">Transcription</a>`);
+  const host = u => String(u || '').replace(/^https?:\/\//, '').split('/')[0];
+  let cur = null, opener = null;
+
+  function show(id) {
+    const w = byId[id]; if (!w) return;
+    cur = id;
+    const list = shown.some(x => x.id === id) ? shown : W;
+    const i = list.findIndex(x => x.id === id);
+    $('rec-no').textContent = w.id;
+    $('rec-pos').textContent = list === shown && shown.length < W.length ? `${i + 1} of ${shown.length} shown` : `${i + 1} of ${list.length}`;
+    $('rec-prev').disabled = i <= 0; $('rec-next').disabled = i >= list.length - 1;
+    $('rec-prev').dataset.go = list[i - 1]?.id || ''; $('rec-next').dataset.go = list[i + 1]?.id || '';
+
+    // pictures: the main one, then the back and any other local photos, then other copies online
+    const pics = [];
+    if (w._img) pics.push([w._img, 'The work']);
+    if (w.back && w.back !== w._img) pics.push([w.back, 'Back, with museum number']);
+    for (const p of w.photos || []) if (p !== w.back && p !== w._img) pics.push([p, 'Another photo']);
+    const alts = w.alts || [];
+    $('rec-pic').innerHTML = w._img
+      ? `<figure><a id="rec-full" href="${esc(w._img)}" target="_blank" rel="noopener" title="Open the full-size picture"><img id="rec-img" src="${esc(w._img)}" alt="${esc(w.title)}"></a>
+          <figcaption id="rec-cap">The work. <a href="${esc(w._img)}" target="_blank" rel="noopener">Open full size</a></figcaption></figure>
+          ${pics.length > 1 || alts.length ? `<div class="rec-thumbs">${pics.map(([src, l], k) =>
+            `<button type="button" class="t${k ? '' : ' on'}" data-src="${esc(src)}" data-l="${esc(l)}" aria-label="Show: ${esc(l)}"><img src="${esc(src)}" alt=""></button>`).join('')}
+            ${alts.map(a => `<a class="t alt" href="${esc(a.page)}" target="_blank" rel="noopener" title="Other copy, ${esc(a.size)}${a.credit ? ', from ' + esc(host(a.credit)) : ''} (opens on Wikimedia Commons)"><img src="${esc(a.thumb)}" alt="Other copy of this picture"></a>`).join('')}</div>` : ''}`
+      : `<div class="rec-none"><p>No picture yet.</p><p class="muted">If you have a photo of this work, we would love to add it.</p></div>`;
+
+    const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
+    const museumNo = w.museum_no ? `${w.museum_no}${w.museum_no_where ? `, written on the ${w.museum_no_where}` : ''}` : w.accession;
+    const links = [
+      w.source && `<a href="${esc(w.source)}" rel="noopener" target="_blank">Source (${esc(host(w.source))})</a>`,
+      ...(w.artnet || []).map((u, k) => `<a href="${esc(u)}" rel="noopener" target="_blank">Sale record on artnet${w.artnet.length > 1 ? ' ' + (k + 1) : ''}</a>`),
+      w.askart && `<a href="${esc(w.askart)}" rel="noopener" target="_blank">Auction record on askART</a>`,
+      ...trans(w),
+    ].filter(Boolean);
+    $('rec-body').innerHTML = `
+      <p class="rec-type"><button type="button" class="link" data-type="${esc(w.category || '')}">${esc(w.category || '')}</button>${w.confidence === 'check' || w.confidence === 'low' ? ' <span class="tag">Needs checking</span>' : ''}</p>
+      <h2 id="rec-title">${esc(w.title)}</h2>
+      <p class="rec-date">${esc(w.date || 'Undated')}</p>
+      <dl>
+        ${row('Medium', w.medium)}${row('Size', w.dimensions)}
+        ${row('Where it is', w.collection || 'Owner unknown')}${row('Museum number', museumNo)}
+        ${row('Inscribed', w.inscription)}${row('Published', w.published)}
+        ${(w.exhibited || []).length ? `<dt>Exhibited</dt><dd>${w.exhibited.map(e => `<span class="ex">${esc(e)}</span>`).join('')}</dd>` : ''}
+        ${row('Provenance', w.provenance)}${row('How sure we are', SURE[w.confidence] || w.confidence)}
+      </dl>
+      ${w.notes ? `<details class="rec-notes"><summary>Research notes</summary><p>${esc(w.notes)}</p></details>` : ''}
+      ${links.length ? `<p class="rec-links">${links.join('')}</p>` : ''}`;
+
+    if (!dlg.open) { opener = document.activeElement; dlg.showModal(); }
+    dlg.querySelector('.rec-in').scrollTop = 0;
+    $('rec-body').scrollTop = 0;
+    if (location.hash !== '#' + id) history.replaceState(null, '', location.pathname + location.search + '#' + id);
+  }
+  const closeRec = () => dlg.open && dlg.close();
+  dlg.addEventListener('close', () => {
+    history.replaceState(null, '', location.pathname + location.search);
+    const t = cur && document.querySelector(`.w[data-id="${cur}"]`);
+    (t || opener)?.focus?.();
+    cur = null;
+  });
+  $('rec-close').addEventListener('click', closeRec);
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeRec(); });
+  for (const b of ['rec-prev', 'rec-next']) $(b).addEventListener('click', e => e.currentTarget.dataset.go && show(e.currentTarget.dataset.go));
+  dlg.addEventListener('keydown', e => {
+    if (e.target.matches('input,select,textarea,summary')) return;
+    if (e.key === 'ArrowLeft') $('rec-prev').click();
+    if (e.key === 'ArrowRight') $('rec-next').click();
+  });
+  $('rec-pic').addEventListener('click', e => {
+    const t = e.target.closest('button.t'); if (!t) return;
+    $('rec-img').src = t.dataset.src; $('rec-full').href = t.dataset.src;
+    $('rec-cap').innerHTML = `${esc(t.dataset.l)}. <a href="${esc(t.dataset.src)}" target="_blank" rel="noopener">Open full size</a>`;
+    for (const x of $('rec-pic').querySelectorAll('button.t')) x.classList.toggle('on', x === t);
+  });
+  $('rec-body').addEventListener('click', e => {
+    const t = e.target.closest('[data-type]'); if (!t) return;
+    Object.assign(S, { type: t.dataset.type, q: '', col: '', from: null, to: null, undated: false });
+    closeRec(); draw();
+    document.querySelector('.cat-tools').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  $('sheet').addEventListener('click', e => {
+    const a = e.target.closest('.w'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); show(a.dataset.id);
+  });
+
+  // Links from other pages (catalogue.html#HR-001) open that record
+  const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (byId[id]) show(id); else closeRec(); };
+  addEventListener('hashchange', fromHash);
+
+  readURL(); draw(); fromHash();
+}
+</script>
+</body>
+</html>

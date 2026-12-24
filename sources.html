@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archives and sources</title>
+<meta name="claude:search" content="A research guide to Henry Reuterdahl: digitized newspapers and microfilm, Swedish parish and city records, Navy personnel files, museum collections and diaries, each with a link and a note on whether it is free. Filter by type of source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="sources">
+<section class="pagehead band"><div class="wrap">
+  <h1>Archives and sources</h1>
+  <p class="lede">Much of the record of his life now lives online: newspapers scanned from microfilm, Swedish parish books, his Navy file and his friend's diary. This is our map of where to look, kept up to date each month.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Start here</h2>
+    <p>Three free sources tell more about him than any others:</p>
+    <ul>
+      <li><a href="https://www.loc.gov/collections/chronicling-america/?q=reuterdahl" rel="noopener">Chronicling America</a> at the Library of Congress has about 500 newspaper pages naming him, from 1898 to 1926, scanned from microfilm.</li>
+      <li><a href="https://catalog.archives.gov/id/145764600" rel="noopener">His Navy personnel file</a> at the National Archives has more than 250 scanned pages, including a letter from Pauline.</li>
+      <li><a href="https://delart.org/wp-content/uploads/2020/07/John-Sloan-Diaries-1906-to-1913.pdf" rel="noopener">John Sloan's diaries, 1906 to 1913</a>, with 96 mentions of the family (<a href="life.html#sloan-diary">listed day by day</a>).</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Ask the museums</h2>
+    <p>The Naval Academy Museum and the Navy Art Collection hold most of his surviving paintings, but neither has a full public database. Both answer written requests.</p>
+    <ul>
+      <li>U.S. Naval Academy Museum research: museumresearch@usna.edu (<a href="https://www.usna.edu/Museum/Research.php" rel="noopener">research page</a>)</li>
+      <li>Navy Art Collection, Naval History and Heritage Command (<a href="https://www.history.navy.mil/our-collections/art.html" rel="noopener">art collection page</a>)</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band foam"><div class="wrap">
+  <h2>All sources</h2>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search sources" aria-label="Search sources">
+    <select id="kind" aria-label="Type of source"><option value="">All types</option></select>
+  </div>
+  <div class="scroll"><table class="stack" id="src"><thead><tr><th>Source</th><th>Type</th><th>What it holds</th><th>Access</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<script src="js/site.js"></script>
+<script>
+{
+  const R = [
+    ['Chronicling America (Library of Congress)', 'https://www.loc.gov/collections/chronicling-america/?q=reuterdahl', 'Newspapers', 'About 500 page hits, 1898 to 1926, mostly the 1908 McClure\'s fight and World War I posters.', 'Free'],
+    ['Evening Star obituary, Dec 24, 1925, p. 3', 'https://www.loc.gov/resource/sn83045462/1925-12-24/ed-1/?sp=3', 'Newspapers', 'The best free obituary: death, funeral, marriage, career, Weehawken address.', 'Free'],
+    ['Washington Times, Dec 24, 1925, p. 16', 'https://www.loc.gov/resource/sn84026749/1925-12-24/ed-1/?sp=16', 'Newspapers', 'Washington death list naming St. Elizabeths Hospital.', 'Free'],
+    ['Senate hearing coverage, Feb 1908', 'https://www.loc.gov/resource/sn83030272/1908-02-26/ed-1/?sp=3', 'Newspapers', 'The New York Sun and Washington Herald on the McClure\'s hearings.', 'Free'],
+    ['NYS Historic Newspapers', 'https://nyshistoricnewspapers.org/search/pages/results/?proxtext=Reuterdahl', 'Newspapers', 'New York local papers. Not yet searched in depth.', 'Free'],
+    ['Fultonhistory.com', 'https://fultonhistory.com', 'Newspapers', 'Huge collection of New York and New Jersey papers scanned from microfilm. Search with the site\'s own form.', 'Free'],
+    ['Svenska dagstidningar (National Library of Sweden)', 'https://tidningar.kb.se/search?q=Reuterdahl', 'Newspapers', 'Swedish papers: his 1870 birth notice, Swedish coverage of 1908 and 1925.', 'Free before 1906, later mostly on site'],
+    ['Swedish American Newspapers (Minnesota Historical Society)', 'https://www.mnhs.org/newspapers/swedishamerican', 'Newspapers', 'Chicago Swedish papers such as Svenska Amerikanaren. Likely his wedding and obituaries.', 'Free'],
+    ['Timarit.is', 'https://timarit.is', 'Newspapers', 'Icelandic and Icelandic-Canadian papers. May hold Pauline\'s family.', 'Free'],
+    ['New York Times TimesMachine', 'https://timesmachine.nytimes.com', 'Newspapers', 'His Dec 1925 obituary and earlier coverage.', 'Subscription'],
+    ['Newspapers.com and GenealogyBank', 'https://www.newspapers.com/search/?query=Reuterdahl', 'Newspapers', 'Hudson County papers: obituaries of Henry and Pauline, family notices.', 'Subscription'],
+    ['"SNACing with the PEPs" by Sarah Rigdon, National Archives blog, June 15, 2021', 'https://text-message.blogs.archives.gov/2021/06/15/snacing-with-the-peps-discovering-henry-reuterdahl-and-his-compelling-artistic-relationship-with-the-u-s-navy/', 'Government records', 'Tells his Navy story from his personnel file, with 10 photos and documents. We saved all 10; see the Life page. It gives 1871 as his birth year, as his own Navy forms do.', 'Free'],
+    ['Navy personnel file', 'https://catalog.archives.gov/id/145764600', 'Government records', 'More than 250 pages: enrollment, oath, Pauline\'s letter, discharge.', 'Free'],
+    ['National Archives World War I photos and posters', 'https://catalog.archives.gov/id/20807410', 'Government records', 'Henry painting in Times Square and with N. C. Wyeth; his "All Together" poster.', 'Free'],
+    ['Weehawken Time Machine (Weehawken Historical Commission)', 'https://weehawkenhistory.org/items/880', 'Local history', 'Winter in Weehawken, postcards of Karl Bitter\'s cliff-top studio, and a clipping saying Reuterdahl bought it. Educational use allowed.', 'Free'],
+    ['University of Michigan Museum of Art: Winter in Weehawken', 'https://umma.umich.edu/objects/winter-in-weehawken-1931-15', 'Museums', 'Oil on canvas, 1907, accession 1931.15, gift of Albert M. Todd.', 'Free'],
+    ['State Historical Society of Missouri: Missouri Capitol Photographs', 'https://digital.shsmo.org/digital/collection/imc/id/27289/', 'Archives', 'Lantern slide C3757-41: Reuterdahl painting the lunette mural "The Navy Guarded the Road to France" at the Missouri State Capitol. Copyright undetermined.', 'Free'],
+    ['Missouri Over There: Missouri State Capitol', 'https://missourioverthere.org/explore/monuments/missouri-state-capitol/', 'Local history', 'Photo and history of his lunette "The Navy Guarded the Road to France" (1920 to 1923), drawing on Bob Priddy\'s book on the Capitol\'s art.', 'Free'],
+    ['ANC Explorer (Arlington National Cemetery)', 'https://ancexplorer.army.mil', 'Government records', 'Official grave records for Henry and Pauline.', 'Free'],
+    ['Malmö St. Petri parish register, 1870', 'https://sok.riksarkivet.se/bildvisning/C0068041_00410', 'Swedish records', 'His birth entry, August 12, 1870.', 'Free'],
+    ['Stockholm tax census', 'https://www2.ssa.stockholm.se/bildarkiv/egenproducerat/SE-SSA-0032/Rote07/M070090040_100dpi.pdf', 'Swedish records', 'The family living in Stockholm.', 'Free'],
+    ['Nordisk familjebok (Project Runeberg)', 'https://runeberg.org/nfcc/0033.html', 'Swedish records', 'Swedish encyclopedia entry and 1926 death notice.', 'Free'],
+    ['Svensk-amerikanska folket i helg och söcken, 1917', 'https://runeberg.org/svamfolket/0222.html', 'Swedish records', 'Swedish-American profile of his early career.', 'Free'],
+    ['Lexikonett Amanda', 'https://www.lexikonettamanda.se/show.php?aid=16834', 'Swedish records', 'Swedish artist lexicon entry.', 'Free'],
+    ['Stockholmskällan', 'https://stockholmskallan.stockholm.se', 'Museums', 'The Stockholm City Museum\'s early watercolors, viewable online.', 'Free'],
+    ['John Sloan diaries, 1906 to 1913 (Delaware Art Museum)', 'https://delart.org/wp-content/uploads/2020/07/John-Sloan-Diaries-1906-to-1913.pdf', 'Letters and diaries', 'About 96 mentions of the family, studio and fleet trip.', 'Free'],
+    ['Theodore Roosevelt Papers (Library of Congress)', 'https://www.loc.gov/collections/theodore-roosevelt-papers/', 'Letters and diaries', 'Letters from Reuterdahl.', 'Free'],
+    ['Archives of American Art', 'https://www.aaa.si.edu', 'Letters and diaries', 'His artist questionnaire, Armory Show records, Walt Kuhn papers.', 'Free'],
+    ['Library of Congress Prints and Photographs', 'https://www.loc.gov/pictures/search/?q=Reuterdahl', 'Museums', 'Three posters, an original wash drawing and portrait photos.', 'Free'],
+    ['Navy Art Collection prints (RequestAPrint)', 'https://www.requestaprint.net/navy/gallery.php?searchOption=ArtistName&searchText=Reuterdahl', 'Museums', 'Thirteen Navy Art Collection works with accession numbers.', 'Free to view'],
+    ['Toledo Museum of Art', 'https://www.toledomuseum.org', 'Museums', 'Blast Furnaces, 1912 (1914.76).', 'Free'],
+    ['Delaware Art Museum', 'https://emuseum.delart.org/objects/6721/the-us-battleship-kearsarge-in-portsmouth-harbor', 'Museums', 'The U.S. Battleship "Kearsarge" in Portsmouth Harbor, 1903.', 'Free'],
+    ['Internet Archive', 'https://archive.org/search?query=Reuterdahl', 'Books and magazines', 'McClure\'s, Scientific American, the Armory Show catalogue, books he illustrated.', 'Free'],
+    ['HathiTrust', 'https://babel.hathitrust.org/cgi/ls?q1=Reuterdahl&anyall1=phrase&lmt=all', 'Books and magazines', 'Who\'s Who, art annuals, Collier\'s runs.', 'Free before 1930'],
+    ['Modernist Journals Project', 'https://modjourn.org/?p=4176', 'Books and magazines', 'Scribner\'s issues with his plates, and a short biography.', 'Free'],
+    ['FamilySearch', 'https://www.familysearch.org', 'Family history', '1900, 1910 and 1920 Weehawken census entries for the family.', 'Free with login'],
+    ['Ancestry', 'https://www.ancestry.com', 'Family history', 'Passport applications and naturalization papers.', 'Subscription'],
+  ];
+  const $ = id => document.getElementById(id);
+  for (const k of [...new Set(R.map(r => r[2]))]) $('kind').insertAdjacentHTML('beforeend', `<option>${k}</option>`);
+  function draw() {
+    const q = $('q').value.toLowerCase(), k = $('kind').value;
+    $('src').tBodies[0].innerHTML = R.filter(r => (!k || r[2] === k) && (!q || r.join(' ').toLowerCase().includes(q)))
+      .map(([n, u, t, d, a]) => `<tr><td><a href="${u}" rel="noopener">${n}</a></td><td>${t}</td><td>${d}</td><td>${a}</td></tr>`).join('');
+    labelCells();
+  }
+  $('q').addEventListener('input', draw); $('kind').addEventListener('input', draw);
+  draw();
+}
+</script>
+</body>
+</html>

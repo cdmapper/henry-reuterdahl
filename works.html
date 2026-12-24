@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Famous works</title>
+<meta name="claude:search" content="A showcase of Henry Reuterdahl's best known works, from the Great White Fleet in the Straits of Magellan to his World War I recruiting posters and the Armory Show painting Blast Furnaces. Each work gets a large picture and a short story of why it matters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="works">
+<section class="pagehead band"><div class="wrap">
+  <h1>Famous works</h1>
+  <p class="lede">Nine pictures that tell his story, from a teenager's watercolors of Stockholm to the poster that filled America's recruiting stations in 1917.</p>
+</div></section>
+<section class="band"><div class="wrap" id="spreads"></div></section>
+<section class="band foam"><div class="wrap">
+  <p>These are a small part of his work. See every known piece in the <a href="catalogue.html">catalogue raisonné</a>.</p>
+</div></section>
+<script src="js/site.js"></script>
+<script src="data/works.js"></script>
+<script>
+{
+  const byId = Object.fromEntries((window.WORKS || []).map(w => [w.id, w]));
+  const F = [
+    ['HR-001', 'The picture of the voyage', 'President Theodore Roosevelt sent sixteen white-hulled battleships around the world in 1907 to show America\'s new power. Reuterdahl sailed with them for Collier\'s. This big canvas shows the fleet threading the Straits of Magellan on the morning of February 8, 1908. He finished it in 1910. It belonged to his friend Admiral William Sims, whose widow gave it to the Naval Academy Museum in 1950. It is the best known painting of the cruise.'],
+    ['HR-004', 'Steaming out', 'An early picture from the cruise, showing the Second Squadron at sea in December 1907, just after the fleet left Hampton Roads. It is now in the Navy Art Collection.'],
+    ['HR-005', 'Rio de Janeiro', 'In January 1908 the fleet anchored at Rio de Janeiro, its first big foreign port of call. In this double-page picture, sailboats and launches crowd the harbor around a white American battleship, with warships of other navies at anchor nearby. The printed caption names him "Collier\'s Special Artist on board the battleship Minnesota." Pictures like this reached Collier\'s readers while the cruise was still under way.'],
+    ['HR-007', 'The cover America saw', 'When the fleet reached the West Coast in 1908, Collier\'s ran this cover, "When Jacky Comes Marching Home." Magazine covers like this one reached millions of homes and made Reuterdahl\'s name a household word.'],
+    ['HR-045', 'The war that made his name', 'He covered the Spanish-American War of 1898 as an artist-correspondent. This double-page picture of the destruction of Admiral Cervera\'s fleet off Santiago, published by Collier\'s, is typical of the fast, exact work that made editors call on him for every naval story.'],
+    ['HR-011', 'All Together!', 'As head of poster work at the Navy Publicity Bureau in 1917, he made "All Together! Enlist in the Navy," with sailors charging forward under the flag. It was printed in huge numbers, and copies still turn up at auction more than any other work of his. The Navy Art Collection holds his original design.'],
+    ['HR-013', 'Help your country', '"U.S. Navy: Help Your Country! Enlist in the Navy" is one of his rarer posters. The Library of Congress holds a copy in its poster collection.'],
+    ['HR-026', 'Blast Furnaces', 'In 1913 he showed this picture of a steel mill at night in the Armory Show, the exhibition that brought modern art to America. It belongs to a forgotten side of his work: city, river and industry scenes painted around the same time as his friend John Sloan\'s. It is now in the Toledo Museum of Art.'],
+    ['HR-035', 'Where it began', 'Before he ever saw America, he painted the streets and harbors of Stockholm as a teenager. This view of Munkbron dates from 1888. The Stockholm City Museum bought 493 of these early watercolors in 1931.'],
+  ];
+  document.getElementById('spreads').innerHTML = F.map(([id, head, text]) => {
+    const w = byId[id] || {};
+    return `<article class="spread">
+      <figure><div class="frame wide">${pic(w.image || w.image_remote, w.title, w.title)}</div>
+        <figcaption>${esc(w.title || '')}${w.date ? ', ' + esc(w.date) : ''}. ${[w.medium, w.collection].filter(Boolean).map(esc).join('. ')}${museumNo(w) ? ', ' + esc(museumNo(w)) : ''}. <a href="catalogue.html#${esc(id)}">${esc(id)}</a></figcaption></figure>
+      <div><h2>${head}</h2><p>${text}</p></div></article>`;
+  }).join('');
+}
+</script>
+</body>
+</html>

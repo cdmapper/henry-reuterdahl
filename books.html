@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books</title>
+<meta name="claude:search" content="Books illustrated by Henry Reuterdahl and books that tell or mention his story, from Kipling's With the Night Mail to histories of the Great White Fleet and the Armory Show. Each entry says what the book contains about him and links to a copy where one is online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="books">
+<section class="pagehead band"><div class="wrap">
+  <h1>Books</h1>
+  <p class="lede">Books he illustrated, and books where his story is told. Many of the older ones can be read free online.</p>
+</div></section>
+<section class="band"><div class="wrap" id="groups"></div></section>
+<section class="band foam"><div class="wrap">
+  <h2>Still looking for</h2>
+  <ul>
+    <li><i>The Art of Henry Reuterdahl: A Retrospective Exhibition</i>, U.S. Naval Academy Museum, 1977. The only modern catalogue of his work. It may list the family's gift.</li>
+    <li>The years he served as American editor of <i>Jane's Fighting Ships</i>.</li>
+    <li>What Elting Morison's life of Admiral Sims (1942) and James Reckner's history of the Great White Fleet (1988) say about him, with page numbers.</li>
+    <li>Swedish books and lexicon entries, including <i>Svenskt konstnärslexikon</i>.</li>
+  </ul>
+</div></section>
+<script src="js/site.js"></script>
+<script>
+{
+  const G = [
+    ['Illustrated by Henry Reuterdahl', [
+      ['The New American Navy', 'John D. Long', 1903, 'The former Navy Secretary\'s two-volume history, with Reuterdahl\'s frontispiece of the Oregon chasing the Cristóbal Colón at Santiago and other drawings.', 'https://archive.org/details/cu31924020382721'],
+      ['With the Battle Fleet', 'Franklin Matthews', 1909, 'The story of the Great White Fleet\'s cruise, December 1907 to May 1908, illustrated with his Collier\'s pictures.', 'https://www.gutenberg.org/ebooks/41244'],
+      ['With the Night Mail: A Story of 2000 A.D.', 'Rudyard Kipling', 1909, 'Kipling\'s airship tale, illustrated by Reuterdahl and Frank X. Leyendecker. It first ran in McClure\'s in 1905.', 'https://archive.org/details/Withnightmail00Kipl'],
+      ['Special Exhibition of Paintings, Drawings and Pastels by Henry Reuterdahl', 'Cincinnati Art Museum', 1914, 'Catalogue of his March 1914 solo show, listing his city and industry pictures alongside the naval work.', 'https://archive.org/details/specialexhibitio00cinc_2'],
+      ['Morale: The Navy\'s Trans-Atlantic Flight', 'U.S. Navy, Bureau of Navigation', 1919, 'The Navy\'s own book on the 1919 NC-4 flight, with his sketches and paintings.', 'https://archive.org/details/MoraleNavyquots00Unit'],
+    ]],
+    ['Books about him, and books that tell part of his story', [
+      ['Biographical Sketches of American Artists', 'Helen L. Earle', 1913, 'A short entry written in his lifetime.', 'https://books.google.com/books?id=nrOEAAAAIAAJ&q=Henry+Reuterdahl&pg=PA181'],
+      ['Encyclopedia Americana, "Reuterdahl, Henry"', 'G. E. Rines, ed.', 1920, 'Notes his work as a correspondent in 1898 and his drawings for American and English magazines.', 'https://en.wikisource.org/wiki/The_Encyclopedia_Americana_(1920)/Reuterdahl,_Henry'],
+      ['Swedish Contributions to American National Life, 1638 to 1921', 'Amandus Johnson', 1921, 'Names him as a famous illustrator and marine painter who had no formal art training.', 'https://archive.org/details/cu31924032771796'],
+      ['Dictionary of American Biography, "Reuterdahl, Henry"', 'William Howe Downes', 1935, 'Standard reference entry.', ''],
+      ['The Story of the Armory Show', 'Walt Kuhn', 1938, 'The show\'s secretary lists him among the exhibitors.', 'https://archive.org/details/storyarmory00kuhn'],
+      ['Admiral Sims and the Modern American Navy', 'Elting E. Morison', 1942, 'Life of his close friend William Sims, the gunnery reformer behind the McClure\'s article.', 'https://archive.org/details/admiralsimsmoder0000mori'],
+      ['Teddy Roosevelt\'s Great White Fleet', 'James R. Reckner', 1988, 'The main history of the 1907 to 1909 world cruise.', 'https://archive.org/details/teddyrooseveltsg00reck'],
+      ['Sacred Vessels', 'Robert L. O\'Connell', 1993, 'Battleship culture in the U.S. Navy, including the McClure\'s fight.', 'https://books.google.com/books?id=jTypzUkFXf8C&q=reuterdahl+mcclure%27s&pg=PA123'],
+      ['Quarterdeck and Bridge', 'James C. Bradford, ed.', 1997, 'The Stephen B. Luce chapter covers the reforms that followed his article.', 'https://books.google.com/books?id=gPy0qXw-fjkC&q=reuterdahl+mcclure%27s&pg=PA215'],
+      ['"A Splendid Little War": The Spanish-American War, 1898, the Artists\' Perspective', 'Peter Harrington and Frederic A. Sharf', 1998, 'Names him with Glackens, Christy and Remington among the artists who covered the war.', 'https://books.google.com/books?id=e4xIAQAAIAAJ'],
+      ['Technological Change and the United States Navy, 1865 to 1945', 'William M. McBride', 2000, 'The McClure\'s article and the battleship design debate.', 'https://books.google.com/books?id=CW43xkKbkEwC&q=reuterdahl+mcclure\'s&pg=PA78'],
+      ['Waiting for Dead Men\'s Shoes', 'Donald Chisholm', 2001, 'History of Navy officer personnel policy, with the McClure\'s affair.', 'https://books.google.com/books?id=xAC-btNMvrcC&q=Henry+Reuterdahl&pg=PA515'],
+      ['Encyclopedia of New Jersey', 'Maxine Lurie and Marc Mappen, eds.', 2004, 'Entry on him as a Weehawken artist.', 'https://books.google.com/books?id=_r9Ni6_u0JEC&q=Henry+Reuterdahl&pg=PA691'],
+    ]],
+    ['Articles', [
+      ['"Three Artists, Parts II and III"', 'U.S. Naval Institute Proceedings', 1928, 'A detailed account of his career and Navy service written soon after his death.', 'https://www.usni.org/magazines/proceedings/1928/february/three-artists-parts-ii-and-iii-henry-reuterdahl-and-eugene-paul'],
+      ['"The Navy\'s Artist of Reform"', 'Andrew Blackley, Naval History', 2022, 'A modern summary of his life and his part in Navy reform.', 'https://www.usni.org/magazines/naval-history-magazine/2022/june/navys-artist-reform'],
+      ['"SNACing with the PEPs: Discovering Henry Reuterdahl"', 'National Archives, The Text Message blog', 2021, 'What his Navy personnel file reveals, including a letter from Pauline.', 'https://text-message.blogs.archives.gov/2021/06/15/snacing-with-the-peps-discovering-henry-reuterdahl-and-his-compelling-artistic-relationship-with-the-u-s-navy/'],
+    ]],
+  ];
+  document.getElementById('groups').innerHTML = G.map(([h, list]) => `<h2>${h}</h2>
+    <div class="scroll" style="margin-bottom:40px"><table class="stack"><thead><tr><th>Year</th><th>Title</th><th>Author</th><th>About him</th><th>Read</th></tr></thead><tbody>
+    ${list.map(([t, a, y, d, u]) => `<tr><td>${y}</td><td><i>${t}</i></td><td>${a}</td><td>${d}</td><td>${u ? `<a href="${u}" rel="noopener">Link</a>` : ''}</td></tr>`).join('')}
+    </tbody></table></div>`).join('');
+  labelCells();
+}
+</script>
+</body>
+</html>

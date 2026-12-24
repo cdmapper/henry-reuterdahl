@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A white battleship of the Great White Fleet steaming through a grey-green sea, with two more ships behind it">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c4a5c"/>
+      <stop offset="1" stop-color="#9fb7bf"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b7f86"/>
+      <stop offset="1" stop-color="#1d3a4c"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d7dee2"/>
+    </linearGradient>
+    <linearGradient id="smoke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b4a52" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#7d8d94" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="640" fill="url(#sky)"/>
+  <!-- clouds, painterly strokes -->
+  <g fill="#c8d6da" opacity=".35">
+    <ellipse cx="1180" cy="120" rx="260" ry="34"/>
+    <ellipse cx="1320" cy="168" rx="200" ry="22"/>
+    <ellipse cx="420" cy="210" rx="300" ry="20"/>
+  </g>
+  <!-- far headland -->
+  <path d="M0 380 C140 352 260 340 380 356 C470 368 540 350 620 362 L620 392 L0 392Z" fill="#6f8c93" opacity=".55"/>
+  <!-- sea -->
+  <rect y="388" width="1600" height="252" fill="url(#sea)"/>
+  <!-- distant ships, paler -->
+  <g opacity=".55" fill="#e8eef0">
+    <path d="M300 392 L420 392 L410 401 L308 401Z"/>
+    <rect x="345" y="374" width="9" height="18" fill="#cdb48a"/>
+    <rect x="362" y="374" width="9" height="18" fill="#cdb48a"/>
+    <path d="M330 392v-34M392 392v-30" stroke="#d9e2e5" stroke-width="2"/>
+  </g>
+  <g opacity=".7" fill="#eef3f5">
+    <path d="M560 398 L760 398 L744 412 L572 412Z"/>
+    <rect x="620" y="370" width="13" height="28" fill="#d2b680"/>
+    <rect x="646" y="370" width="13" height="28" fill="#d2b680"/>
+    <rect x="600" y="384" width="110" height="14"/>
+    <path d="M595 398v-58M720 398v-52" stroke="#e2e8ea" stroke-width="3"/>
+    <path d="M640 368 C700 340 780 336 860 344" stroke="url(#smoke)" stroke-width="14" fill="none"/>
+  </g>
+  <!-- main battleship -->
+  <g transform="translate(240 0)">
+    <path d="M760 352 C860 300 1000 286 1140 300" stroke="url(#smoke)" stroke-width="34" fill="none" stroke-linecap="round"/>
+    <path d="M820 346 C900 312 1010 302 1110 312" stroke="url(#smoke)" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <!-- masts and rigging -->
+    <g stroke="#2f3a40" stroke-width="5" stroke-linecap="round">
+      <path d="M690 420 V250"/>
+      <path d="M1010 420 V268"/>
+      <path d="M672 282 H708M994 296 H1026" stroke-width="4"/>
+    </g>
+    <path d="M690 252 L850 410 M690 252 L560 418 M1010 270 L1150 418" stroke="#2f3a40" stroke-width="1.4" opacity=".7"/>
+    <!-- signal flags -->
+    <g>
+      <path d="M690 256 L716 262 L690 268Z" fill="#b8202f"/>
+      <path d="M712 300 l22 4 l-22 8z" fill="#f5f0e1"/>
+      <path d="M736 326 l22 4 l-22 8z" fill="#b8202f"/>
+      <path d="M760 352 l20 4 l-20 8z" fill="#2b5aa0"/>
+    </g>
+    <!-- funnels -->
+    <rect x="808" y="330" width="34" height="80" rx="3" fill="#d9b77a"/>
+    <rect x="808" y="330" width="12" height="80" fill="#c4a061"/>
+    <rect x="862" y="326" width="34" height="84" rx="3" fill="#d9b77a"/>
+    <rect x="862" y="326" width="12" height="84" fill="#c4a061"/>
+    <rect x="806" y="328" width="38" height="7" fill="#2a2f33"/>
+    <rect x="860" y="324" width="38" height="7" fill="#2a2f33"/>
+    <!-- superstructure -->
+    <path d="M620 418 h470 v-22 h-470z" fill="url(#hull)"/>
+    <path d="M650 396 h120 v-26 h-120z" fill="#f4f7f8"/>
+    <path d="M930 396 h120 v-22 h-120z" fill="#f4f7f8"/>
+    <rect x="652" y="372" width="116" height="6" fill="#c9d2d7"/>
+    <!-- turrets and guns -->
+    <g fill="#eef2f4">
+      <path d="M540 432 h70 a10 10 0 0 0 0 -24 h-70z"/>
+      <path d="M1130 432 h-70 a10 10 0 0 1 0 -24 h70z"/>
+    </g>
+    <g stroke="#58646b" stroke-width="5" stroke-linecap="round">
+      <path d="M548 416 H468M548 426 H472"/>
+      <path d="M1124 416 H1200M1124 426 H1196"/>
+    </g>
+    <!-- hull -->
+    <path d="M380 430 C420 428 1200 426 1290 424 C1270 452 1230 476 1180 482 L470 484 C430 470 400 452 380 430Z" fill="url(#hull)"/>
+    <path d="M470 484 L1180 482 C1210 478 1236 468 1258 452 L440 462 C450 472 460 480 470 484Z" fill="#c2ccd2"/>
+    <path d="M384 432 C430 431 1200 429 1288 426" stroke="#ffffff" stroke-width="3" fill="none"/>
+    <!-- gold scroll at bow -->
+    <path d="M396 438 c10 -6 22 -6 30 0 c8 6 18 6 26 0" stroke="#d9b77a" stroke-width="3" fill="none"/>
+    <!-- portholes -->
+    <g fill="#55636b">
+      <circle cx="520" cy="452" r="3"/><circle cx="560" cy="452" r="3"/><circle cx="600" cy="452" r="3"/><circle cx="640" cy="452" r="3"/>
+      <circle cx="680" cy="452" r="3"/><circle cx="720" cy="452" r="3"/><circle cx="760" cy="452" r="3"/><circle cx="800" cy="452" r="3"/>
+      <circle cx="840" cy="452" r="3"/><circle cx="880" cy="452" r="3"/><circle cx="920" cy="452" r="3"/><circle cx="960" cy="452" r="3"/>
+      <circle cx="1000" cy="452" r="3"/><circle cx="1040" cy="452" r="3"/><circle cx="1080" cy="452" r="3"/><circle cx="1120" cy="452" r="3"/>
+    </g>
+    <!-- casemate guns -->
+    <g stroke="#58646b" stroke-width="4" stroke-linecap="round">
+      <path d="M700 444 h-30M860 444 h-30M1000 444 h30"/>
+    </g>
+    <!-- reflection and shadow on water -->
+    <path d="M440 486 L1200 484 L1170 506 L470 508Z" fill="#14303f" opacity=".55"/>
+  </g>
+  <!-- bow wave and wake -->
+  <path transform="translate(240 0)" d="M360 428 C380 448 410 470 470 486 C420 494 370 486 330 470 C350 460 356 444 360 428Z" fill="#f2f6f7"/>
+  <path d="M1250 470 C1340 476 1460 470 1600 460 L1600 476 C1460 488 1340 494 1240 488Z" fill="#e3ebee" opacity=".6"/>
+  <!-- painterly wave strokes -->
+  <g stroke="#cfe0e4" stroke-linecap="round" fill="none" opacity=".55">
+    <path d="M60 520 c40 -10 80 -10 120 0" stroke-width="5"/>
+    <path d="M220 560 c50 -12 100 -12 150 0" stroke-width="6"/>
+    <path d="M120 610 c60 -14 120 -14 180 0" stroke-width="7"/>
+    <path d="M560 540 c40 -8 80 -8 120 0" stroke-width="4"/>
+    <path d="M780 590 c60 -14 120 -14 180 0" stroke-width="7"/>
+    <path d="M1060 540 c40 -10 80 -10 120 0" stroke-width="5"/>
+    <path d="M1260 600 c60 -14 120 -14 180 0" stroke-width="7"/>
+    <path d="M1400 520 c40 -10 80 -10 120 0" stroke-width="4"/>
+    <path d="M980 620 c50 -10 100 -10 150 0" stroke-width="6"/>
+  </g>
+  <g stroke="#0f2633" stroke-linecap="round" fill="none" opacity=".35">
+    <path d="M0 540 c60 14 120 14 180 0" stroke-width="6"/>
+    <path d="M400 600 c60 14 120 14 180 0" stroke-width="7"/>
+    <path d="M1180 560 c50 12 100 12 150 0" stroke-width="5"/>
+    <path d="M1460 610 c40 10 80 10 120 0" stroke-width="6"/>
+  </g>
+</svg>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In print</title>
+<meta name="claude:search" content="Henry Reuterdahl's work in magazines and newspapers: Collier's covers and spreads, his famous 1908 McClure's article on the Navy, Scribner's plates and Conan Doyle illustrations. A dated list with links to digitized copies you can read online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="print">
+<section class="pagehead band"><div class="wrap">
+  <h1>In print</h1>
+  <p class="lede">For thirty years most Americans met Henry Reuterdahl on the page: in Harper's Weekly, Collier's, McClure's, Scribner's and Everybody's. Here are the key covers, spreads and articles, with links to copies you can read online.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="spread" style="border-top:0">
+    <figure><div class="frame"></div><figcaption>McClure's Magazine, January 1908.</figcaption></figure>
+    <div>
+      <h2>"The Needs of Our Navy"</h2>
+      <p>His most important piece of writing appeared in <i>McClure's</i> in January 1908, while he was at sea with the Great White Fleet. Drawing on the views of his friend William Sims, he wrote that American battleships carried their armor belts too low, that their guns sat too close to the water to fire in heavy seas, and that their ammunition hoists were dangerous. He blamed a bureau system whose nature, he wrote, "compels it to perpetuate mistakes."</p>
+      <p>The article set off a national fight. <i>Scientific American</i> called his figures "misleading" and printed diagrams to rebut him. The Senate Naval Affairs Committee held hearings in February and March 1908. Within a few years many of the reforms he and Sims called for had come about.</p>
+      <p><a href="https://archive.org/details/McCluresMagazineV30n03190801" rel="noopener">Read the January 1908 issue</a> · <a href="https://archive.org/details/scientific-american-1908-01-25" rel="noopener">Scientific American's reply</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band foam"><div class="wrap">
+  <h2>Key spreads and covers</h2>
+  <div class="grid" id="covers"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Publication list</h2>
+  <p class="muted">Every item we have confirmed so far, newest research first. "Read" links go to free digitized copies.</p>
+  <div class="scroll"><table class="stack" id="pubs"><thead><tr><th>Date</th><th>Publication</th><th>Title</th><th>Type</th><th>Read</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band foam" id="papers"><div class="wrap">
+  <h2>Pages from his papers</h2>
+  <p class="lede">His daughter Sigrid kept his clippings, tear sheets and letters with his drawings. She gave them to the U.S. Naval Academy Museum in the 1970s, when the museum was working to build its collection of American art. The family photographed them there on February 11, 2011.</p>
+  <p class="muted">Each item has the photos and a full typed copy of the words. Square brackets mark words we could not read for sure. Click a photo to see it full size.</p>
+  <h3 style="margin-top:28px">Magazines and newspapers</h3>
+  <div id="pp-print"></div>
+  <h3 style="margin-top:28px">Letters, honors and working papers</h3>
+  <div id="pp-papers"></div>
+  <h3 style="margin-top:28px">Notes written on his drawings</h3>
+  <div id="pp-notes"></div>
+</div></section>
+
+<section class="band sea"><div class="wrap two">
+  <div>
+    <h2>Did he work for The New Yorker?</h2>
+    <p class="lede">Family memory says he worked with The New Yorker. So far, the record does not show it.</p>
+  </div>
+  <div>
+    <p>The New Yorker's first issue came out on February 21, 1925. Henry entered St. Elizabeths Hospital in September 1925, so there were only about seven months when he could have drawn for it, and he was already unwell. A search found no tie between him and the magazine, though a full check of every 1925 issue is not yet finished.</p>
+    <p>There are good reasons the memory could have formed. Almost every magazine he worked for, including Collier's, Harper's Weekly, McClure's, Scribner's and Everybody's, was a New York publication. In 1908 he also wrote a widely reported letter to the <i>New York Sun</i>. If the family has a clipping or a letter that mentions The New Yorker, we would love to see it.</p>
+  </div>
+</div></section>
+
+<script src="js/site.js"></script>
+<script src="data/works.js"></script>
+<script src="data/papers.js"></script>
+<script>
+{
+  const byId = Object.fromEntries((window.WORKS || []).map(w => [w.id, w]));
+  const mc = byId['HR-008'] || {};
+  document.querySelector('.spread .frame').innerHTML = pic(mc.image || mc.image_remote, mc.title, "McClure's, 1908");
+  document.querySelector('.spread figcaption').textContent = "McClure's Magazine. His cover for the February 1908 issue ran the month after his article.";
+
+  const covers = ['HR-007', 'HR-045', 'HR-044', 'HR-006', 'HR-047', 'HR-055', 'HR-048', 'HR-028'];
+  document.getElementById('covers').innerHTML = covers.map(id => byId[id]).filter(Boolean).map(w => `<a class="card" href="catalogue.html#${esc(w.id)}">
+    <div class="ph">${pic(w.image || w.image_remote, w.title, w.category)}</div>
+    <h3>${esc(w.title)}</h3><p>${esc(w.date)}${w.medium ? ' · ' + esc(w.medium) : ''}</p></a>`).join('');
+
+  const P = [
+    ['1898', "Collier's Weekly", 'The Destruction of the Spanish Fleet Under Admiral Cervera off Santiago, July 3', 'Double-page illustration', ''],
+    ['About 1898', "Harper's Weekly", 'Spanish-American War warship drawings', 'Illustrations', ''],
+    ['1903', 'The Outlook Co.', "John D. Long, The New American Navy, frontispiece and drawings", 'Book illustration', 'https://archive.org/details/cu31924020382721'],
+    ['Dec 1905', 'The Collector and Art Critic', 'Student work credited "Henry Reuterdahl, Instructor," Art Students League', 'Mention', 'https://archive.org/details/jstor-25435605'],
+    ['1907 to 1908', "Collier's Weekly", 'Great White Fleet pictures, including "In the Straits of Magellan"', 'Illustrations', 'https://www.gutenberg.org/ebooks/41244'],
+    ['Jan 1908', "McClure's", '"The Needs of Our Navy"', 'Article by him', 'https://archive.org/details/McCluresMagazineV30n03190801'],
+    ['Jan 25, 1908', 'Scientific American', 'Rebuttal of his McClure\'s article', 'Article about him', 'https://archive.org/details/scientific-american-1908-01-25'],
+    ['Feb 1908', "McClure's", 'Cover', 'Cover', 'https://archive.org/details/McCluresMagazineV30n04190802'],
+    ['May 2, 1908', 'Scientific American', '"The Senate, the Scientific American, and the New York Sun"', 'Article about him', 'https://archive.org/details/scientific-american-1908-05-02'],
+    ['June 20, 1908', "Collier's", '"When Jacky Comes Marching Home"', 'Cover', ''],
+    ['Jan 1913', "Scribner's", '"Sea Power"', 'Frontispiece', 'http://library.brown.edu/pdfs/1260196571312500.pdf'],
+    ['Nov 1913', "Everybody's", 'Arthur Conan Doyle, "The Horror of the Heights"', 'Six illustrations', ''],
+    ['Mar 1914', "Scribner's", '"Destroyers in a Seaway," "Battle Practice, Division Firing," "The American Fleet in the Strait of Magellan"', 'Plates', 'http://library.brown.edu/pdfs/1246456986562500.pdf'],
+    ['Aug 22 and 29, 1914', "Collier's", 'Arthur Conan Doyle, "Danger!"', 'Eight illustrations', ''],
+    ['Dec 7, 1916', 'The Popular Magazine', 'Cover', 'Cover', 'https://archive.org/details/popular-magazine-v-042-n-06-1916-12-07'],
+    ['1919', 'U.S. Navy, Bureau of Navigation', 'Morale, the Navy\'s Trans-Atlantic Flight: booklet with his color plates and sketches of the NC flight, shared with Lt. C. E. Ruttan (his nine are <a href="catalogue.html?q=Morale">in the catalogue</a>, HR-201 to HR-209)', 'Book illustration', 'https://archive.org/details/MoraleNavyquots00Unit'],
+    ['Oct 1919', "Scribner's", 'NC-4 transatlantic flight pictures, the destroyer patrol, Ponta Delgada', 'Plates', 'http://library.brown.edu/pdfs/1251208233485125.pdf'],
+    ['Jan 4, 1926', 'Time', '"Art: Sea Painter," obituary', 'Article about him', 'https://time.com/archive/6659038/art-sea-painter'],
+    // From the family papers at the Naval Academy Museum (photographed 2011); "Read" opens our transcription below
+    ['1894', "Leslie's Weekly", '"The Chicago Drainage Canal"', 'Double-page illustration', '#t02919'],
+    ['Oct 25, 1902', "Collier's Weekly", 'Editorial Bulletin about him', 'Article about him', '#t02948'],
+    ['Jan 13, 1907', 'The New York Times', '"Well Known American Illustrators in Their Studios" (photo of him)', 'Article about him', '#t02941'],
+    ['About 1908', 'Not known (possibly Literary Digest)', '"The Man Who Has Stirred Up the Navy Department"', 'Article about him', '#t02945'],
+    ['May 4, 1912', 'The Illustrated London News', 'The Titanic just before she sank, pp. 684-685', 'Double-page illustration', '#t02924'],
+    ['Dec 1912', 'The Craftsman', '"Scandinavian Art and Its National Significance," p. 282', 'Article by him', '#t02865'],
+    ['1913 to 1914', "Collier's Weekly", '"With the Joy-Riding Fleet," four parts, and the booklet "The Mediterranean Cruise"', 'Articles by him, with his pictures', '#t02857'],
+    ['Oct 3, 1914', 'The Illustrated London News', '"Torpedoed! The Fate of a Good Samaritan" (HMS Hogue), pp. 480-481', 'Double-page illustration', '#t02870'],
+    ['Oct 31, 1914', "Collier's Weekly", '"Every Man for Himself!" (HMS Hogue)', 'Illustration', '#t02880'],
+    ['Dec 31, 1914', "The Youth's Companion", '"The Dreadnoughts," p. 719', 'Article by him', '#t02943'],
+    ['1915', "Everybody's", '"On the Road to Berlin"', 'Illustration', '#t02914'],
+    ['1917 to 1918', 'Scranton newspaper, with other clippings', '"Reuterdahl Is Helping Navy": painting a submarine-chaser billboard in Scranton', 'Articles about him', '#t02878'],
+    ['Dec 1915 and Oct 1917', "Everybody's; Red Cross Magazine", '"Navy Builders"', 'Illustration', 'catalogue.html#HR-141'],
+    ['Apr 17, 1917', 'Society of Illustrators', 'War Dinner menu cover', 'Cover', '#t02864'],
+    ['About 1918', 'Vanity Fair', '"Jacks of Allied Nations Are All At Home in New York"', 'Sketches', '#t02871'],
+    ['Oct 11, 1918', 'The Broadside', '"The Navy Puts \'Em Across," p. 15', 'Poster shown', '#t02886'],
+    ['1920', 'Evening Public Ledger, Philadelphia', 'Prize winners at the water color show: "The Destroyer Patrol"', 'Article about him', '#t02883'],
+    ['About Mar 21, 1920', 'The Washington Post', 'Rotogravure page: Lt. Cmdr. Reuterdahl and "The Destroyer Patrol"', 'Article about him', '#t02884'],
+  ];
+  const pk = d => parseInt(String(d).match(/\d{4}/)?.[0] || 0);
+  P.sort((a, b) => pk(a[0]) - pk(b[0]));
+  document.getElementById('pubs').tBodies[0].innerHTML = P.map(([d, p, t, k, u]) =>
+    `<tr><td>${d}</td><td><i>${p}</i></td><td>${t}</td><td>${k}</td><td>${u ? `<a href="${u}"${u[0] === '#' ? '' : ' rel="noopener"'}>${u[0] === '#' ? 'Transcription' : 'Read'}</a>` : ''}</td></tr>`).join('');
+  labelCells();
+
+  // Pages from his papers
+  const md = s => esc(s).replace(/^#{2,4} (.*)$/gm, '<b>$1</b>').replace(/\*([^*\n]+)\*/g, '<i>$1</i>');
+  const linked = id => (window.WORKS || []).filter(w => [w.image, w.back, ...(w.photos || [])].some(x => x && x.includes(id.slice(1))));
+  const one = e => `<article class="paper" id="${esc(e.id)}">
+    <div class="thumbs">${e.photos.map(p => `<a href="${esc(p)}" target="_blank">${pic(p, e.title, 'Photo')}</a>`).join('')}</div>
+    <div>
+      <h4>${esc(e.title)}</h4>
+      ${e.pub ? `<p><b>Where:</b> ${esc(e.pub)}</p>` : ''}
+      ${e.author ? `<p><b>By:</b> ${esc(e.author)}</p>` : ''}
+      ${e.pictures ? `<p class="muted">${esc(e.pictures)}</p>` : ''}
+      ${linked(e.id).map(w => `<p><a href="catalogue.html#${esc(w.id)}">Catalogue ${esc(w.id)}: ${esc(w.title)}</a></p>`).join('')}
+      <details><summary>Read the transcription</summary><div class="tx">${md(e.text)}</div></details>
+    </div></article>`;
+  for (const k of ['print', 'papers', 'notes'])
+    document.getElementById('pp-' + k).innerHTML = (window.PAPERS || []).filter(e => e.kind === k).map(one).join('');
+  const goT = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.classList.contains('paper')) { el.querySelector('details').open = true; el.scrollIntoView(); } };
+  goT(); addEventListener('hashchange', goT);
+}
+</script>
+</body>
+</html>

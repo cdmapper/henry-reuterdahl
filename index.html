@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henry Reuterdahl</title>
+<meta name="claude:search" content="Home page of a tribute website for Henry Reuterdahl, a Swedish-American naval painter and illustrator. Styled like an early 1900s weekly magazine, it opens on his painting of the fleet in the Strait of Magellan beside one of his Collier's covers, then shows his work period by period, from Stockholm watercolors to World War I posters, with a few pictures from each period, and a contents list of the site.">
+<meta name="description" content="Henry Reuterdahl (1870-1925), Swedish-American naval painter, illustrator and writer. Life, works and catalogue raisonné, kept by his family.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+
+<section class="hero" aria-label="Henry Reuterdahl">
+  <div class="inner">
+    <div>
+      <p class="dates">Malmö 1870, Washington 1925</p>
+      <h1>Henry Reuterdahl</h1>
+      <p class="lede">Painter of the sea and the men who sailed it. Self-taught, Swedish-born, and for a generation the artist America trusted to show it its Navy.</p>
+      <div class="go"><a class="btn" href="life.html">Read his life</a><a class="btn line" href="catalogue.html">Browse the catalogue</a></div>
+    </div>
+    <figure class="cover"><img src="images/commons/HR-007.jpg" alt="Collier's cover of June 20, 1908, by Henry Reuterdahl: two sailors of the Great White Fleet" width="1131" height="1600"><figcaption>His cover for Collier's, June 20, 1908</figcaption></figure>
+  </div>
+</section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>A tribute, a catalogue, a record</h2>
+    <p class="drop">This site is kept by Henry Reuterdahl's family. It has two jobs. It tells his story as fully and truly as the records allow, and it gathers every known work into a catalogue raisonné, with where each one lives today.</p>
+    <p>It grows every month. New finds from digitized newspapers, museum records and archives are added and noted in the <a href="changelog.html">change log</a>.</p>
+  </div>
+  <div id="facts"></div>
+</div></section>
+
+<section class="band periods" aria-labelledby="periods-h"><div class="wrap">
+  <div class="periods-head">
+    <h2 id="periods-h">His work, period by period</h2>
+    <p class="muted">Pick a period to see every known work from those years, or a picture to open its record.</p>
+  </div>
+  <ol class="eras-list" id="periods"></ol>
+</div></section>
+
+<section class="band foam" aria-labelledby="contents-h"><div class="wrap">
+  <h2 id="contents-h">In this issue</h2>
+  <ul class="contents" id="contents"></ul>
+</div></section>
+
+<section class="band sea"><div class="wrap two">
+  <div>
+    <h2>At the Naval Academy</h2>
+    <p class="lede">In the 1970s his daughter gave a large part of his remaining work to the U.S. Naval Academy Museum in Annapolis. Much of it rests in the museum's archives and rotates on and off display.</p>
+  </div>
+  <div>
+    <p>We are photographing that collection piece by piece. Each photo joins the catalogue with its museum number, so the family and researchers can finally see the whole body of work in one place.</p>
+    <p><a href="annapolis.html">See the Naval Academy collection</a></p>
+  </div>
+</div></section>
+
+<script src="js/site.js"></script>
+<script src="data/works.js"></script>
+<script src="data/imgsizes.js"></script>
+<script>
+{
+  const facts = [
+    ['Born', 'Malmö, Sweden'],
+    ['Came to America', '1893, to draw the Chicago World\'s Fair'],
+    ['Home', 'Weehawken, New Jersey'],
+    ['Sailed with', 'The Great White Fleet, 1907 to 1908'],
+    ['Served', 'Lieutenant Commander, U.S. Naval Reserve Force, World War I'],
+    ['Rests', 'Arlington National Cemetery'],
+  ];
+  document.getElementById('facts').innerHTML = `<table><tbody>${facts.map(([k, v]) => `<tr><th scope="row" style="background:none;position:static;width:11em">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+
+  // His work, period by period: each period of his life with a few of its pictures
+  const W = window.WORKS || [], SIZE = window.IMGSIZES || {};
+  const LEAD = { Stockholm: 'HR-035', 'Spanish war': 'HR-045', "Collier's and the Navy": 'HR-081', 'Great White Fleet': 'HR-005', 'Weehawken years': 'HR-026', 'World War I': 'HR-011', 'Last years': 'HR-056' };
+  const ABOUT = {
+    Stockholm: 'Watercolors of Stockholm streets and harbors, painted as a teenager. The City Museum bought 493 of them in 1931.',
+    'Chicago and New York': "He came to draw the 1893 World's Fair, then drew for Leslie's and Harper's Weekly.",
+    'Spanish war': "Artist-correspondent in the war with Spain, drawing the new steel Navy in action.",
+    "Collier's and the Navy": "Collier's covers and trips abroad: Cherbourg, the Holland submarine, the Dutch coast.",
+    'Great White Fleet': "He sailed around South America with the fleet for Collier's, sending pictures home from each port.",
+    'Weehawken years': 'Big naval canvases, steel mills, the Armory Show, and the first war news from London.',
+    'World War I': 'Navy recruiting posters, the Times Square billboard, and his commission in the Naval Reserve.',
+    'Last years': 'The Missouri Capitol murals and his last naval pictures.',
+  };
+  const rank = { high: 0, medium: 1, check: 2, low: 3 };
+  document.getElementById('periods').innerHTML = window.ERAS.map(([name, a, b]) => {
+    const all = W.filter(w => { const y = yearOf(w.date); return y != null && y >= a && y <= b; });
+    const pics = all.filter(w => w.image && w.confidence !== 'low').sort((x, y) => (y.id === LEAD[name]) - (x.id === LEAD[name]) || rank[x.confidence] - rank[y.confidence] || x.id.localeCompare(y.id, undefined, { numeric: true }));
+    // one of each picture: skip later copies with the same title (the three All Together! posters)
+    const seen = new Set();
+    const pics2 = pics.filter(w => { const k = w.title.toLowerCase().replace(/[^a-z]/g, '').slice(0, 14); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5);
+    const href = `catalogue.html?years=${a}-${b}`;
+    const thumbs = pics2.map(w => {
+      const s = SIZE[w.image], r = s ? Math.min(Math.max(s[0] / s[1], .6), 2) : 1.3;
+      return `<a class="pt" href="catalogue.html#${esc(w.id)}" style="--r:${r.toFixed(3)}" title="${esc(w.title)}"><img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy"></a>`;
+    }).join('');
+    const more = all.length - pics2.length;
+    return `<li class="era-row">
+      <p class="era-yrs"><b>${a}</b> <span>to ${b}</span></p>
+      <div class="era-txt"><h3><a href="${href}">${esc(name)}</a></h3><p>${esc(ABOUT[name] || '')}</p></div>
+      <div class="era-pics"><div class="pts">${thumbs}</div><a class="pt more" href="${href}" aria-label="See all ${all.length} works from ${esc(name)}"><b>${all.length}</b><span>${all.length === 1 ? 'work' : 'works'}${more > 0 && pics2.length ? `, ${more} more` : ''}</span></a></div>
+    </li>`;
+  }).join('');
+
+  // Contents: every page in the menu, with one line about it
+  const pages = [];
+  for (const m of window.MENU) {
+    if (typeof m[1] === 'string') pages.push(m);
+    else for (const i of m[1]) if (!(i[4] && window.PUBLIC_MODE)) pages.push(i);
+  }
+  document.getElementById('contents').innerHTML = pages.map(([h, t, k, d, internal]) =>
+    `<li><a href="${h}"><b>${t}${internal ? ' <span class="tag">Internal</span>' : ''}</b><span>${d || ''}</span></a></li>`).join('');
+}
+</script>
+</body>
+</html>

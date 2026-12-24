@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naval Academy collection</title>
+<meta name="claude:search" content="Henry Reuterdahl's works at the U.S. Naval Academy Museum in Annapolis: the history of the gifts, the 1977 retrospective, a gallery of photographed works with museum numbers, and a record of when works go on and off display.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="annapolis">
+<section class="pagehead band"><div class="wrap">
+  <h1>At the Naval Academy</h1>
+  <p class="lede">The U.S. Naval Academy Museum in Annapolis holds the largest group of Henry Reuterdahl's work anywhere. Most of it rests in the museum's archives, and pieces rotate on and off display.</p>
+  <div class="stat" id="stats"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>How the work came to Annapolis</h2>
+    <ol class="tl">
+      <li><b>1911</b><p>Navy Secretary George von L. Meyer gives the midshipmen a set of Reuterdahl watercolors of the Great White Fleet's cruise. A 1920 article counts ten; a 1928 article counts seven.</p><span class="src"><a href="https://www.usni.org/magazines/proceedings/1920/february/naval-academy-collection-paintings" rel="noopener">USNI Proceedings, 1920</a></span></li>
+      <li><b>1950</b><p>Mrs. William S. Sims, widow of his friend the admiral, gives <i>United States Fleet in the Straits of Magellan</i>, his most famous painting.</p><span class="src"><a href="catalogue.html#HR-001">HR-001</a></span></li>
+      <li><b>1970s</b><p>His daughter, Sigrid Reuterdahl Rupp (Mrs. Sigrid R. Rupp), gives the museum a large part of the work and papers she had kept: sketches, oils, wartime watercolors, magazine originals, clippings, letters and his Portuguese honor. The museum was then working to build up its collection of American art. This comes from family history; we are asking the museum for the gift papers.</p></li>
+      <li><b>1977</b><p>The museum holds "The Art of Henry Reuterdahl: A Retrospective Exhibition," with a printed catalogue. The Toledo Museum of Art lends <i>Blast Furnaces</i>. Typed labels from this time read "Loaned by Mrs. Sigrid R. Rupp."</p><span class="src"><a href="catalogue.html#HR-141">HR-141</a> · <a href="catalogue.html#HR-136">HR-136</a></span></li>
+      <li><b>2011</b><p>On February 11, 2011, the family visits the museum and photographs more than 80 works and his papers. Those photos are the base of this catalogue's Naval Academy records.</p><span class="src"><a href="print.html#papers">Pages from his papers</a></span></li>
+    </ol>
+  </div>
+  <div>
+    <h2>The museum's numbers</h2>
+    <p>The museum wrote a number on the back, folder or mat of most works. The <a href="catalogue.html">catalogue</a> gives each work's number and says where it is written, with a link to the photo of the back.</p>
+    <ul>
+      <li><b>89.77.x</b>: the largest group, from Mrs. Rupp's gift. Museums often start a number with the year an item was entered, so these may have been entered in 1989, some years after the gift.</li>
+      <li><b>77.38.x</b>: found next to the typed "Loaned by Mrs. Sigrid R. Rupp" labels. Most likely the loan numbers for the 1977 show.</li>
+      <li><b>11.6.x</b>: on two Great White Fleet watercolors. These may go back to Secretary Meyer's June 1911 gift.</li>
+    </ul>
+    <p class="muted">These meanings are our best reading of the pattern, not the museum's own key.</p>
+    <p>Some framed works carry brass plaques instead: <i>Fleet Maneuvers in the Caribbean</i> was a gift of Mrs. Charles M. Connolly, and <i>Camouflaged Freighters in Convoy, 1918</i> came from the Navy's Bureau of Navigation.</p>
+    <div class="note">
+      <p><b>For each work, a good record has:</b> a straight-on photo of the whole work, a photo of the wall label or tag, the museum number, and a note of whether it was on display or in storage, and on what date.</p>
+    </div>
+    <p>Museum research questions go to museumresearch@usna.edu.</p>
+  </div>
+</div></section>
+
+<section class="band foam"><div class="wrap">
+  <h2>Works at the Naval Academy</h2>
+  <div class="grid" id="list"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>On view and in storage</h2>
+  <p>A record of when each work has been on display. This grows as we visit and as the museum shares its display history.</p>
+  <div class="scroll"><table class="stack" id="disp"><thead><tr><th>Work</th><th>Museum number</th><th>Status</th><th>Seen</th><th>Where</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<script src="js/site.js"></script>
+<script src="data/works.js"></script>
+<script src="data/display.js"></script>
+<script>
+{
+  const W = (window.WORKS || []).filter(w => w.collection === 'U.S. Naval Academy Museum');
+  const D = window.DISPLAY || [];
+  document.getElementById('stats').innerHTML = [[W.length, 'works catalogued so far'], [W.filter(w => w.image).length, 'photographed by the family'], [D.filter(d => d.status === 'On view').length, 'seen on view']]
+    .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
+  document.getElementById('list').innerHTML = W.map(w => `<a class="card" href="catalogue.html#${esc(w.id)}">
+    <div class="ph">${pic(w.image || w.image_remote, w.title, 'Photo to come')}</div>
+    <h3>${esc(w.title)}</h3><p>${esc(w.date)}${museumNo(w) ? ', ' + esc(museumNo(w)) : ''}</p></a>`).join('');
+  const byId = Object.fromEntries((window.WORKS || []).map(w => [w.id, w]));
+  document.getElementById('disp').tBodies[0].innerHTML = D.length ? D.map(d => `<tr><td>${esc(byId[d.id]?.title || d.id)}</td><td>${esc(byId[d.id] ? museumNo(byId[d.id]) : '')}</td><td>${esc(d.status)}</td><td>${esc(d.date)}</td><td>${esc(d.where || '')}</td></tr>`).join('')
+    : '<tr><td colspan="5" class="muted">No visits recorded yet. The first set of photos will start this record.</td></tr>';
+  labelCells();
+}
+</script>
+</body>
+</html>

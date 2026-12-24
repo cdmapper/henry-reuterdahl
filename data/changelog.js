@@ -1,0 +1,62 @@
+/* Change log shown on changelog.html. Newest first. Keep CHANGELOG.md in step. */
+window.CHANGELOG = [
+  {
+    date: 'December 24, 2026',
+    title: 'The 1914 Cincinnati show and the 1919 Morale booklet',
+    items: [
+      "Catalogue: added his pictures from the Navy's 1919 booklet 'Morale, the Navy's Trans-Atlantic Flight' (archive.org, Smithsonian Libraries copy, public domain), with copies of the pictures. The booklet has 12 color plates by two artists. We checked each signature: four are signed by Henry and five by Lt. C. E. Ruttan, U.S.N. Aviation, which are left out. Henry's sketches of Ponta Delgada and Lisbon and the two pencil drawings of Plymouth are in his hand; the Plymouth Hoe drawing has his 'HR' monogram. 'Showing the Way' is not signed and is marked as less sure. That makes nine new records, HR-201 to HR-209. Two of them were also printed in Scribner's in October 1919. The small drawings on the text pages are not clearly signed and are left out for now. The In print and Life pages link to the nine.",
+      "Catalogue: added his March 8 to 29, 1914 solo show at the Cincinnati Art Museum, from its printed catalogue (archive.org, State Library of Pennsylvania copy). It listed 32 works: 23 paintings and 9 drawings, watercolors and pastels. No. 9 is Blast Furnaces (HR-026), and no. 17, 'Fleet Evolutions in the Caribbean', is probably Fleet Maneuvers in the Caribbean (HR-068). The other 30 titles are new records, HR-171 to HR-200, each noting any known work it might match. Records now list the shows a work was in, and the Life page links to the 32 works.",
+    ],
+  },
+  {
+    date: 'December 21, 2026',
+    title: 'A new magazine look',
+    items: [
+      "Type and captions: the heavy display type is now used only for page titles; section headings use the italic masthead type, which reads better in long headings. Captions on the Famous works and Naval Academy pages no longer show research notes such as 'Not found' in place of a museum number, and show the museum number itself where one is known.",
+      "Life page: the story now reads in one column, chapter by chapter, with each chapter's years above its title. A chapter list beside the story shows where you are and jumps to any chapter; on phones it is a bar along the top. Under each chapter is a row of his works from those years, putting first the works the text names, with a link to all of them in the catalogue.",
+      "New menu and home page: the menu now has four parts, His life, The work, Ashcan & Armory and Research, with each page listed under its part with one line about it. On phones it sits behind a Menu button. The home page now shows his work period by period, from the Stockholm watercolors to his last years, with a few pictures from each period that open their catalogue records, and an 'In this issue' contents list of every page. The old home page, script and styles are kept in backup/menu-home-before-2026-12-21.",
+      "New catalogue: the works are now laid out picture first, like a contact sheet, grouped by the periods of his life. A bar chart at the top shows how many known works come from each year of his career; click a year, drag across several, or pick a period such as the Great White Fleet. Type buttons show how many works are in each type. Opening a work shows its full record beside a large picture, with the back and other photos, and Previous and Next buttons. Each view has its own link, so it can be shared. Works with no picture yet show as index cards. The old page is kept in backup/catalogue-before-redesign-2026-12-21.",
+      "New look: the site now has a magazine design in the spirit of Collier's, with an italic masthead, bold Didone headlines, Caslon text, poster red and mustard, and the blues of his Navy paintings. Each page head shows one of his public-domain paintings, with a credit line. The home page opens on his Strait of Magellan painting beside his June 20, 1908 Collier's cover. The old design is kept in backup/site-classic-2026-12-21.",
+    ],
+  },
+  {
+    date: 'December 12, 2026',
+    title: 'Naval Academy photos, papers and the Missouri mural',
+    items: [
+      "Catalogue and prices: checked askART. Without a subscription it shows only 6 of its 36 Reuterdahl lots and hides every price and auction house. Four of the six were already in the catalogue (HR-152, HR-154, HR-165, HR-166) and now carry their askART lot numbers. Added the other two: The White Fleet, sold in 1982 (HR-169), and Hailing a Passing Ship, Gibraltar, sold in 1990 (HR-170). The price history now has 48 sales. askART lists 21 auction houses that have sold his work, which can guide later searches.",
+      "Catalogue and prices: checked all 31 Henry Reuterdahl lots listed on artnet (1988 to 2026). Added 19 works that were missing (HR-150 to HR-168), each linked to its artnet page for the photo, since artnet does not allow its photos to be copied. Found that three sales from 2006, 2009 and 2018 were the same Katwijk painting (HR-154). Added 22 artnet sales to the internal price history (46 sales now), including an Oct. 29, 2026 Heritage sale of a 1915 'Naval Engagement' watercolor. Artnet hides prices, so these show no price yet. The price table now has a picture column with thumbnails from the catalogue, or a link to the photo on artnet.",
+      "Catalogue: checked every file in Wikimedia Commons' 'Paintings by Henry Reuterdahl' category (56 files). Added the 5 pictures that had no record: Palmcrantzka fabriken (HR-144), Västerlånggatan 22 (HR-145), Snickarbacken (HR-146), the 1914 sinking of HMS Hogue (HR-147) and Stora Essingens Wärdshus (HR-148, attribution not confirmed). Found that the Titanic record mixed two pictures, so the Illustrated London News drawing from Frederick Hoyt's account is now its own record (HR-149). Cards now show small thumbnails of other photos and of other copies on Commons. Where there were several copies, the best one is shown and the reason is noted; Blast Furnaces now uses the Toledo Museum's own photo, which has truer color.",
+      "Life page: new section 'In John Sloan's diary' listing all 96 mentions of the Reuterdahls in Sloan's 1906 to 1912 diary, grouped into 76 days, each linked to its page. Linked from the Ashcan and Sources pages. In print: removed duplicate photos from the Hogue and Broadside entries, as the family asked.",
+      "Saved local copies of 35 public-domain pictures from Wikimedia Commons (site/images/commons), so every picture shows on the preview, which blocks pictures from other sites. Licenses recorded in research/archive/commons.json. The family confirmed the daughter's married name, Sigrid Reuterdahl Rupp, and believes Sigrid or Pauline was the one ill in 1908.",
+      "Ashcan page: new section on the 1907 New York Times page of twelve well known illustrators, with Henry among them. Short notes on each artist, including Christy and the Leyendecker brothers, who joined his 1917 Navy poster drive. Added his photo from that page to the life story and timeline.",
+      "Naval Academy photos: rotated all 205 family photos from the February 11, 2011, museum visit so they face upright. Web copies are in site/images/usna; full copies and the untouched originals are kept in archive/usna-2026.",
+      "Catalogue: added 83 works at the U.S. Naval Academy Museum (HR-060 to HR-142), each with the museum number written on its back, folder or mat, where that number is written, a link to the photo of the back, the inscription, and provenance from his daughter, Mrs. Sigrid R. Rupp.",
+      "Catalogue: added The Navy Guarded the Road to France (HR-143), his 1920 to 1923 lunette at the Missouri State Capitol, from Missouri Over There and a State Historical Society of Missouri lantern slide.",
+      "Catalogue: added the Naval Academy photos to existing records for We Are Ready Now, the Popular Magazine cover, the Titanic picture and The Destroyer Patrol.",
+      "New 'Pages from his papers' section on the In print page: typed copies of 40 articles, clippings, letters and notes, each shown with its photos. Added 18 new items to the publication list.",
+      "Naval Academy page: the 1970s gift by Mrs. Sigrid R. Rupp, the 1977 loan labels, the 2011 visit, and what the museum numbers (89.77, 77.38, 11.6) seem to mean.",
+      "Life page: new parts on his Collier's work abroad (Cherbourg 1900, the Holland submarine, the 1913 Mediterranean cruise and the Pope's audience), London in 1914, the Toledo letter, the Scranton billboard, Lisbon 1919, the Order of Aviz in 1920, and the Missouri Capitol murals. 'Home on the Palisades' section on Karl Bitter, and Winter in Weehawken (HR-059).",
+      "Spreadsheet rebuilt with 143 works and new columns for where the museum number is written and for extra photos.",
+    ],
+  },
+  {
+    date: 'December 12, 2026',
+    title: 'New site launched',
+    items: [
+      'Replaced the old four-page site with a full tribute site: life, famous works, magazine work, Ashcan and Armory Show, Naval Academy collection, books, and archives.',
+      'Started the catalogue raisonné with 58 works from the Navy Art Collection, Naval Academy Museum, Library of Congress, National Archives, Toledo Museum of Art, Delaware Art Museum and Swedish museums.',
+      'Started the price history with 24 auction and dealer records from 2004 to 2025.',
+      'Corrected his birth date to August 12, 1870, from the Malmö parish register, and his death date to December 20, 1925, from contemporary newspapers.',
+      'Found John Sloan\'s diaries, which mention the Reuterdahl family about 96 times, and documented the friendship.',
+      'Found his entry in the 1913 Armory Show catalogue: no. 952, Blast Furnaces.',
+      'Kept the text of the original site on the Site history page.',
+      'Made the price history an internal page: marked with a banner, and hidden from the public site by a switch in js/site.js. Removed price figures from the public pages.',
+      'Created a catalogue raisonné spreadsheet (internal) with standard catalogue fields, sales, a summary and a field guide.',
+      'Fixed pictures so each one shows in full inside its frame. Swapped in complete scans for the Famous works page.',
+      'Added John Sloan\'s 1907 portrait of Mrs. Henry Reuterdahl (Pauline) to the life and Ashcan pages, and corrected its owner to the Philadelphia Museum of Art.',
+      'Added a "From his Navy file" section to the life page: 10 photos and documents from the National Archives, shown in a 2021 National Archives blog post by Sarah Rigdon. Saved copies of all 10 with their record numbers.',
+      'Expanded the World War I story: his plan to recruit American artists for the Navy, the Times Square billboard, his 1917 enrollment request, his 1919 oath, and Pauline\'s 1926 letter to the Navy Secretary.',
+      'Added photos to the catalogue records for the Times Square billboard and the 1918 Liberty Loan painting with N. C. Wyeth.',
+    ],
+  },
+];

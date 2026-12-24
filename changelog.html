@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change log</title>
+<meta name="claude:search" content="The change log of the Henry Reuterdahl tribute site. A dated list of what was added or corrected each month, such as new catalogue entries, sales records and archive finds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="changelog">
+<section class="pagehead band"><div class="wrap">
+  <h1>Change log</h1>
+  <p class="lede">This site grows every month. Each new find, correction and addition is listed here with its date.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <ol class="tl" id="log"></ol>
+</div></section>
+<script src="js/site.js"></script>
+<script src="data/changelog.js"></script>
+<script>
+{
+  const log = window.CHANGELOG || [];
+  document.getElementById('log').innerHTML = log.map(e => `<li><b>${esc(e.date)}: ${esc(e.title)}</b>
+    <ul>${e.items.map(i => `<li style="padding:0;list-style:disc;margin-left:1.2em">${esc(i)}</li>`).join('')}</ul></li>`).join('');
+}
+</script>
+</body>
+</html>
