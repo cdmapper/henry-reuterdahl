@@ -95,7 +95,7 @@ window.INTERNAL_PAGES = ['prices'];
     ['Spanish war', 1898, 1899, '1898'],
     ["Collier's and the Navy", 1900, 1906],
     ['Great White Fleet', 1907, 1909],
-    ['Weehawken years', 1910, 1916],
+    ['Steel and the Armory Show', 1910, 1916],
     ['World War I', 1917, 1919],
     ['Last years', 1920, 1925],
   ];
