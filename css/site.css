@@ -223,6 +223,7 @@ figcaption{font-size:14px;font-style:italic;color:var(--soft);margin-top:8px}
 .foot{background:linear-gradient(rgba(10,28,48,.9),rgba(10,28,48,.95)),url(../images/commons/HR-003.jpg) center/cover,var(--navy);color:#cfd9e2;font-size:15px;border-top:6px solid var(--poster)}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
 .foot a{color:#fff;text-decoration-color:var(--gold)}
+.foot .copy{flex-basis:100%;max-width:none;margin:8px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;color:#aebccb}
 .foot .mast{font-family:var(--mast);font-style:italic;font-weight:900;font-size:28px;color:#fff;line-height:1.1}
 
 @media(max-width:600px){

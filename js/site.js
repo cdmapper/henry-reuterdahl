@@ -116,6 +116,7 @@ window.INTERNAL_PAGES = ['prices'];
     <div><span class="mast">Henry Reuterdahl</span><br>Malmö 1870, Washington 1925<br>A tribute kept by his family.</div>
     <div><a href="changelog.html">Change log</a><br><a href="sources.html">Archives & sources</a><br><a href="history.html">The first website</a></div>
     <div>Have a work, letter or clipping by Henry Reuterdahl?<br>We would love to add it to the catalogue.</div>
+    <p class="copy">© ${new Date().getFullYear() > 2026 ? '2026 to ' + new Date().getFullYear() : '2026'} henryreuterdahl.com. The text, research and design of this site may not be copied or reused without permission. Henry Reuterdahl's own artworks are in the public domain.</p>
   </div>`;
   document.body.append(footer);
 
